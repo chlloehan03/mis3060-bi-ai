@@ -1,0 +1,58 @@
+test_id,test_name,slice,check,expected,actual,result,demonstrates
+T1,Suspect-return exclusion (Dec 2024),Month=2024-12,latest snapshot date in context,,2024-12-01,INFO,Date chosen by LASTNONBLANK; suspect rows count when choosing it.
+T1,Suspect-return exclusion (Dec 2024),Month=2024-12,rows on latest date,,2325,INFO,
+T1,Suspect-return exclusion (Dec 2024),Month=2024-12,suspect rows on latest date (is_return_suspect = 1),,148,INFO,
+T1,Suspect-return exclusion (Dec 2024),Month=2024-12,alpha EXCLUDING suspect rows (measure as written),,0.01447994680056427,INFO,
+T1,Suspect-return exclusion (Dec 2024),Month=2024-12,alpha INCLUDING suspect rows (test-only variant),,0.01667843242874973,INFO,
+T1,Suspect-return exclusion (Dec 2024),Month=2024-12,difference (including - excluding),,0.0021984856281854603,INFO,
+T1,Suspect-return exclusion (Dec 2024),Month=2024-12,check A: measure equals direct pandas recompute,0.01447994680056427,0.01447994680056427,PASS,The measure code computes SUM(aum*alpha)/SUM(aum) over valid rows on the last date.
+T1,Suspect-return exclusion (Dec 2024),Month=2024-12,check B: suspect rows present -> including them changes alpha,including != excluding,0.0021984856281854603,PASS,The is_return_suspect = 0 filter is active and affects the result.
+T1,Suspect-return exclusion (Dec 2024),Month=2024-12,check C: equals reconciled Power BI value (Year=2024),0.01447995,0.01447994680056427,PASS,Links this test to the Power BI reconciliation
+T1,Suspect-return exclusion (Dec 2024),Month=2024-12|Tier=HNW,latest snapshot date in context,,2024-12-01,INFO,Date chosen by LASTNONBLANK; suspect rows count when choosing it.
+T1,Suspect-return exclusion (Dec 2024),Month=2024-12|Tier=HNW,rows on latest date,,687,INFO,
+T1,Suspect-return exclusion (Dec 2024),Month=2024-12|Tier=HNW,suspect rows on latest date (is_return_suspect = 1),,0,INFO,
+T1,Suspect-return exclusion (Dec 2024),Month=2024-12|Tier=HNW,alpha EXCLUDING suspect rows (measure as written),,0.01398804282685563,INFO,
+T1,Suspect-return exclusion (Dec 2024),Month=2024-12|Tier=HNW,alpha INCLUDING suspect rows (test-only variant),,0.01398804282685563,INFO,
+T1,Suspect-return exclusion (Dec 2024),Month=2024-12|Tier=HNW,difference (including - excluding),,0.0,INFO,
+T1,Suspect-return exclusion (Dec 2024),Month=2024-12|Tier=HNW,check A: measure equals direct pandas recompute,0.01398804282685563,0.01398804282685563,PASS,The measure code computes SUM(aum*alpha)/SUM(aum) over valid rows on the last date.
+T1,Suspect-return exclusion (Dec 2024),Month=2024-12|Tier=HNW,check B: no suspect rows -> including them changes nothing,including == excluding,0.0,PASS,With nothing to exclude the filter must be neutral.
+T1,Suspect-return exclusion (Dec 2024),Month=2024-12|Tier=HNW,check C: equals reconciled Power BI value (Year=2024|Tier=HNW),0.01398804,0.01398804282685563,PASS,Links this test to the Power BI reconciliation
+T1,Suspect-return exclusion (Dec 2024),Month=2024-12|Tier=Retail,latest snapshot date in context,,2024-12-01,INFO,Date chosen by LASTNONBLANK; suspect rows count when choosing it.
+T1,Suspect-return exclusion (Dec 2024),Month=2024-12|Tier=Retail,rows on latest date,,1394,INFO,
+T1,Suspect-return exclusion (Dec 2024),Month=2024-12|Tier=Retail,suspect rows on latest date (is_return_suspect = 1),,148,INFO,
+T1,Suspect-return exclusion (Dec 2024),Month=2024-12|Tier=Retail,alpha EXCLUDING suspect rows (measure as written),,0.024041008923824755,INFO,
+T1,Suspect-return exclusion (Dec 2024),Month=2024-12|Tier=Retail,alpha INCLUDING suspect rows (test-only variant),,0.07622404106069809,INFO,
+T1,Suspect-return exclusion (Dec 2024),Month=2024-12|Tier=Retail,difference (including - excluding),,0.052183032136873336,INFO,
+T1,Suspect-return exclusion (Dec 2024),Month=2024-12|Tier=Retail,check A: measure equals direct pandas recompute,0.024041008923824755,0.024041008923824755,PASS,The measure code computes SUM(aum*alpha)/SUM(aum) over valid rows on the last date.
+T1,Suspect-return exclusion (Dec 2024),Month=2024-12|Tier=Retail,check B: suspect rows present -> including them changes alpha,including != excluding,0.052183032136873336,PASS,The is_return_suspect = 0 filter is active and affects the result.
+T1,Suspect-return exclusion (Dec 2024),Month=2024-12|Tier=Retail,check C: equals reconciled Power BI value (Year=2024|Tier=Retail),0.02404101,0.024041008923824755,PASS,Links this test to the Power BI reconciliation
+T1,Suspect-return exclusion (Dec 2024),Month=2024-12|Tier=UHNW,latest snapshot date in context,,2024-12-01,INFO,Date chosen by LASTNONBLANK; suspect rows count when choosing it.
+T1,Suspect-return exclusion (Dec 2024),Month=2024-12|Tier=UHNW,rows on latest date,,244,INFO,
+T1,Suspect-return exclusion (Dec 2024),Month=2024-12|Tier=UHNW,suspect rows on latest date (is_return_suspect = 1),,0,INFO,
+T1,Suspect-return exclusion (Dec 2024),Month=2024-12|Tier=UHNW,alpha EXCLUDING suspect rows (measure as written),,0.014096625252727847,INFO,
+T1,Suspect-return exclusion (Dec 2024),Month=2024-12|Tier=UHNW,alpha INCLUDING suspect rows (test-only variant),,0.014096625252727847,INFO,
+T1,Suspect-return exclusion (Dec 2024),Month=2024-12|Tier=UHNW,difference (including - excluding),,0.0,INFO,
+T1,Suspect-return exclusion (Dec 2024),Month=2024-12|Tier=UHNW,check A: measure equals direct pandas recompute,0.014096625252727847,0.014096625252727847,PASS,The measure code computes SUM(aum*alpha)/SUM(aum) over valid rows on the last date.
+T1,Suspect-return exclusion (Dec 2024),Month=2024-12|Tier=UHNW,check B: no suspect rows -> including them changes nothing,including == excluding,0.0,PASS,With nothing to exclude the filter must be neutral.
+T1,Suspect-return exclusion (Dec 2024),Month=2024-12|Tier=UHNW,check C: equals reconciled Power BI value (Year=2024|Tier=UHNW),0.01409663,0.014096625252727847,PASS,Links this test to the Power BI reconciliation
+T1,Suspect-return exclusion (Dec 2024),tiers vs firm,check D: tier row counts sum to firm,2325,2325,PASS,Tier filter partitions the latest snapshot with no rows lost or double-counted.
+T1,Suspect-return exclusion (Dec 2024),tiers vs firm,check D: tier suspect counts sum to firm,148,148,PASS,
+T1,Suspect-return exclusion (Dec 2024),Month=2024-12,check E: rows on latest date = Question C,2325,2325,PASS,Matches the figure documented in measures.md Question C.
+T1,Suspect-return exclusion (Dec 2024),Month=2024-12,check E: suspect rows = Question C,148,148,PASS,Matches the figure documented in measures.md Question C.
+T1,Suspect-return exclusion (Dec 2024),Month=2024-12,"check E: alpha excluding = Question C (1.45%, rounded)",0.0145,0.01447994680056427,PASS,Matches the figure documented in measures.md Question C.
+T1,Suspect-return exclusion (Dec 2024),Month=2024-12,"check E: alpha including = Question C (1.67%, rounded)",0.0167,0.01667843242874973,PASS,Matches the figure documented in measures.md Question C.
+T2,"All-suspect latest snapshot (single client, 2024)",selection,clients whose latest 2024 snapshot is suspect,,148,INFO,
+T2,"All-suspect latest snapshot (single client, 2024)",selection,... of which also have an earlier valid 2024 snapshot,,139,INFO,
+T2,"All-suspect latest snapshot (single client, 2024)",Year=2024|client_id=29,selected client (rule),,29,INFO,lowest client_id with suspect latest 2024 snapshot and an earlier valid one
+T2,"All-suspect latest snapshot (single client, 2024)",Year=2024|client_id=29,client's latest 2024 snapshot date,,2024-12-01,INFO,
+T2,"All-suspect latest snapshot (single client, 2024)",Year=2024|client_id=29,is_return_suspect on that row,1,1,INFO,
+T2,"All-suspect latest snapshot (single client, 2024)",Year=2024|client_id=29,active_alpha_ytd on that (excluded) row,,0.6714,INFO,Shows why it is flagged (|alpha| > 0.5).
+T2,"All-suspect latest snapshot (single client, 2024)",Year=2024|client_id=29,value a FALLBACK would return (latest earlier valid row),,0.106621,INFO,From snapshot 2024-02-01.
+T2,"All-suspect latest snapshot (single client, 2024)",Year=2024|client_id=29,check F: AUM-Weighted Alpha is BLANK,BLANK,,PASS,Latest date is chosen before suspect rows are removed; nothing valid remains.
+T2,"All-suspect latest snapshot (single client, 2024)",Year=2024|client_id=29,check G: result is NOT the earlier-snapshot fallback value,not 0.106621,,PASS,The measure does not silently report stale alpha.
+T2,"All-suspect latest snapshot (single client, 2024)",Year=2024|client_id=29,check H: Alpha Signal is BLANK,BLANK,,PASS,"ISBLANK branch of the SWITCH returns BLANK, not a classification."
+T2,"All-suspect latest snapshot (single client, 2024)",Year=2024|client_id=29,check I: same client INCLUDING suspect rows is not blank,non-blank,0.6714,PASS,"BLANK is caused by the suspect filter, not by missing data."
+T2,"All-suspect latest snapshot (single client, 2024)",Year=2024|client_id=1,control client (lowest client_id with valid latest 2024 snapshot),,1,INFO,
+T2,"All-suspect latest snapshot (single client, 2024)",Year=2024|client_id=1,control: latest 2024 snapshot date,,2024-12-01,INFO,
+T2,"All-suspect latest snapshot (single client, 2024)",Year=2024|client_id=1,check J: control alpha = its latest row's active_alpha_ytd,0.016054,0.016054,PASS,"With one valid row, the AUM weight cancels and alpha is that row's value."
+T2,"All-suspect latest snapshot (single client, 2024)",Year=2024|client_id=1,check K: control Alpha Signal matches the threshold rule,In line,In line,PASS,Classification works on a non-blank single-client result.
