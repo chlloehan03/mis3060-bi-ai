@@ -6,11 +6,9 @@
 
 ## 1. Public Streamlit App URL
 
-> **[PLACEHOLDER — replace after deployment]** `https://<app-name>.streamlit.app`
->
-> The app has not been deployed to Streamlit Community Cloud yet. This placeholder will be replaced with the public URL once deployment is complete.
+**[https://wildcat-capital-chloe.streamlit.app/](https://wildcat-capital-chloe.streamlit.app/)**
 
-The app is deployed from the repository root, with `hw08/streamlit_app.py` as the entry file.
+The app is deployed on Streamlit Community Cloud from the repository root, with `hw08/streamlit_app.py` as the entry file.
 
 ## 2. Assignment Overview
 
@@ -83,7 +81,7 @@ All pages use the shared sidebar filters (Year, Client Tier, Region) and show th
   - Official metric definitions and aggregation rules.
   - A live comparison of Fee Yield and Effective Fee Rate.
   - Documented design decisions and limitations.
-  - The **2024 Executive Summary — AI-Assisted and Audited**, with a claim audit table (see [Section 12](#12-ai-use)).
+  - The **2024 Executive Summary — AI-Assisted and Audited**, with a claim audit table that maps all 17 numerical claims to a named metric function or derived calculation and to verified reconciliation evidence (see [Section 12](#12-ai-use)).
 
 ## 4. Data and Metric Architecture
 
@@ -372,4 +370,9 @@ Claude Code was used throughout HW08 to implement the data and metrics layers, t
 - The "2024 Executive Summary — AI-Assisted and Audited" is a 134-word summary for the managing director. It was drafted with AI assistance, then edited and approved by me.
 - It is **static text** stored in `app_pages/about.py`. The app does not call any AI service when it runs.
 - It always describes firm-wide 2024 results, and a note on the page explains that it does not change with the sidebar filters.
-- Under the summary, an expander holds a claim audit table. For each of the 17 figures in the summary, it lists the metric definition, the exact verified value, and the source row in the HW06 or HW07 reconciliation file. Every cited row has match = TRUE.
+- Under the summary, an expander holds a claim audit table. For each of the 17 numerical claims in the summary, it lists:
+  - the **Metric Function** in `wildcat/metrics.py` that calculates it, such as `growth_split()`, `ending_aum()`, `net_flows()` or `fee_yield_bps()`. The two percentage shares (claims 5 and 10) are marked as derived calculations from those functions' outputs.
+  - the metric definition;
+  - the exact verified value;
+  - the source row in the HW06 or HW07 reconciliation file. Every cited row has match = TRUE.
+- Each function was checked to return the audited value for its claim.

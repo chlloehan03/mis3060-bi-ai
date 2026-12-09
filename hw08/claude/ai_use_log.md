@@ -485,6 +485,8 @@
 
 **Decision:** Accepted the README and its disclosure regarding the Effective Fee Rate verification source. Retained a temporary placeholder for the public application URL until deployment.
 
+**Deployment update:** After the application was deployed to Streamlit Community Cloud from the repository root, with `hw08/streamlit_app.py` as the entry file, the README placeholder was replaced with the actual application URL: https://wildcat-capital-chloe.streamlit.app/. The outdated "not deployed yet" statement was removed, and the README's About page description was updated to mention the Metric Function column added in Interaction 18.
+
 **Critical Evaluation:** The reconciliation confirmed that translating the Power BI report into Streamlit preserved the original analytical results. Differences in displayed precision reflect rounding rather than calculation errors.
 
 ## Interaction 18 — Executive Summary Audit Enhancement
