@@ -49,3 +49,5 @@ Thumbs.db
 .ipynb_checkpoints
 
 !hw*/*.csv
+# HW08 app data must be committed for Streamlit Community Cloud
+!hw08/data/wildcat/*.csv

@@ -1,0 +1,11 @@
+# Wildcat Capital HW08 Streamlit theme.
+# Matches the chart palette in app_pages/*.py: accent blue #1F5FAD with slate neutrals.
+# An identical copy lives at the repository root (.streamlit/config.toml) for Streamlit Community Cloud.
+
+[theme]
+base = "light"
+primaryColor = "#1F5FAD"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F1F4F7"
+textColor = "#1F2933"
+font = "sans-serif"
